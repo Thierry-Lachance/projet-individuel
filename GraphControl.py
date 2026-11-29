@@ -78,18 +78,11 @@ class GraphControl(tk.Frame):
         self.mode_achalandage = True
         heures = list(range(24)) #création d'une liste de 0 à 23 pour les heures
 
-        if self.achalandage is None:
-            arrivees = [0] * 24
-        else:
-            arrivees = self.achalandage.obtenir_achalandage()
-
         capacite = self.modele.calculerNombreDePersonnesParHeure()# calcule la capacité du chairlift
-        file_attente = []
-        restante = 0
-
-        for nombre_arrivants in arrivees:
-            restante = max(0, restante + nombre_arrivants - capacite)# prend le monde restant de l'heure d'avant et on ajoute la différence de capacité de service(max pour pas de no -)
-            file_attente.append(restante)
+        if self.achalandage is None:
+            file_attente = [0] * 24
+        else:
+            file_attente = self.achalandage.calculer_file_attente(capacite)
 
         self.axe.clear()
 

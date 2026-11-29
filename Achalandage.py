@@ -1,4 +1,5 @@
 import csv
+import numpy as np
 
 
 class Achalandage:
@@ -39,3 +40,10 @@ class Achalandage:
             return self.achalandage[heure]
         else:
             raise ValueError("L'heure doit être comprise entre 0 et 23.")
+
+    # calculer le nombre de personnes en attente par heure selon la capacité du chairlift
+    def calculer_file_attente(self, capacite_horaire):
+        flux_net = np.asarray(self.achalandage, dtype=np.int64) - capacite_horaire # calcul net (achalandage - capacité)
+        flux_cumule = np.cumsum(flux_net) # calcul du flux cumulé
+        minimum_cumule = np.minimum.accumulate(np.concatenate(([0], flux_cumule))) # calcul du minimum cumulé pour éviter les valeurs négatives
+        return flux_cumule - minimum_cumule[1:] # retourne le nombre de personnes en attente par heure
