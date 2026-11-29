@@ -14,7 +14,7 @@ class Chairlift:
 
         self.__parametreObserve = "none"
 
-    #setter pour la vitesse de deplacement du chairlift
+    #setter pour la vitesse de déplacement du chairlift
     def definirVitesse(self, vitesse):
         if vitesse >= 0:
             self.__vitesse = vitesse
@@ -217,7 +217,7 @@ class Chairlift:
         print(self)
         print(f"Nombre de personnes par heure: {self.calculerNombreDePersonnesParHeure()}")
 
-    #utile pour le debug, permet d'afficher les parametres du chairlift et les resultats des calculs
+    #utile pour le debug, permet d'afficher les paramètres du chairlift et les résultats des calculs
     def __str__(self):
         return f"Vitesse: {self.__vitesse}, Nombre de chaises: {self.__nombreDeChaise}, Longueur du trajet: {self.__longueurDuTrajet}, Temps d'embarquement: {self.__tempsEmbarquement}, Temps de débarquement: {self.__tempsDebarquement}, Nombre de personnes par chaise: {self.__nombreDePersonnesParChaise}, Temps de trajet: {self.calculerTempsTrajet()}, Temps de cycle: {self.calculerTempsDeCycle()}"
 

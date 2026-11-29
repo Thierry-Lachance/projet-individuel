@@ -26,7 +26,7 @@ class GraphControl(tk.Frame):
         self.canevas.get_tk_widget().pack(fill="both", expand=True)
 
 
-#fonction pour que l'image puisse changer lors de la modification des parametres
+#fonction pour que l'image puisse changer lors de la modification des paramètres
     def mise_a_jour_image(self,titrey="Personnes par heure"):
         if self.mode_achalandage:
             self.afficher_achalandage()
@@ -61,7 +61,7 @@ class GraphControl(tk.Frame):
         self.axe.tick_params(color='w', labelcolor='w')
         
 
-        #Cas où aucun paramètre n'est selectionné
+        #Cas où aucun paramètre n'est sélectionné
         if donnee is None or donnee.size == 0:
             self.axe.text(0.5,0.5,"Aucune données", transform=self.axe.transAxes,
                 ha="center", va="center")
@@ -76,19 +76,19 @@ class GraphControl(tk.Frame):
 
     def afficher_achalandage(self):
         self.mode_achalandage = True
-        heures = list(range(24)) #creation d'une liste de 0 a 23 pour les heures
+        heures = list(range(24)) #création d'une liste de 0 à 23 pour les heures
 
         if self.achalandage is None:
             arrivees = [0] * 24
         else:
             arrivees = self.achalandage.obtenir_achalandage()
 
-        capacite = self.modele.calculerNombreDePersonnesParHeure()# calcule la capacite du chairlift
+        capacite = self.modele.calculerNombreDePersonnesParHeure()# calcule la capacité du chairlift
         file_attente = []
         restante = 0
 
         for nombre_arrivants in arrivees:
-            restante = max(0, restante + nombre_arrivants - capacite)# prend le monde restant de l'heure d'avant et on ajoute la difference de capacite de service(max pour pas de no -)
+            restante = max(0, restante + nombre_arrivants - capacite)# prend le monde restant de l'heure d'avant et on ajoute la différence de capacité de service(max pour pas de no -)
             file_attente.append(restante)
 
         self.axe.clear()
@@ -117,7 +117,7 @@ class GraphControl(tk.Frame):
         self.axe.legend()
         self.canevas.draw_idle()
 
-    #fonction pour revenir a l'affichage des parametres
+    #fonction pour revenir à l'affichage des paramètres
     def afficher_parametres(self):
         self.mode_achalandage = False
         self.mise_a_jour_image()

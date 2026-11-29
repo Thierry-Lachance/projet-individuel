@@ -61,7 +61,7 @@ class Sliders(ctk.CTkFrame) :
             self.grid_rowconfigure(i, weight=1)
     # fonction utiliser lorsque on importe de la cam de l'ordinateur    
     def _quand_importer_code_qr(self) -> None:
-        if self._fenetre_scanner_qr is not None and self._fenetre_scanner_qr.winfo_exists():# si la fenetre existe on la place au top
+        if self._fenetre_scanner_qr is not None and self._fenetre_scanner_qr.winfo_exists():# si la fenêtre existe on la place au top
             self._fenetre_scanner_qr.focus_force()
             return
 
@@ -75,7 +75,7 @@ class Sliders(ctk.CTkFrame) :
             )
             return
 
-        #construction de la fenetre du detecteur
+        #construction de la fenêtre du détecteur
         fenetre = ctk.CTkToplevel(self)
         self._fenetre_scanner_qr = fenetre
         fenetre.title("Importer un code QR")
@@ -96,13 +96,13 @@ class Sliders(ctk.CTkFrame) :
         detecteur = cv2.QRCodeDetector()
         image_apercu = None
 
-        def fermer_scanner() -> None:#ferme la fenetre et libere la cam
+        def fermer_scanner() -> None:#ferme la fenêtre et libère la cam
             camera.release()
             self._fenetre_scanner_qr = None
             if fenetre.winfo_exists():
                 fenetre.destroy()
 
-        def lire_image() -> None:# fonction qui lit l'image de la cam et detecte le code qr
+        def lire_image() -> None:# fonction qui lit l'image de la cam et détecte le code qr
             nonlocal image_apercu
             if not fenetre.winfo_exists():
                 camera.release()
@@ -116,7 +116,7 @@ class Sliders(ctk.CTkFrame) :
                 bouton_fermer.configure(text="Fermer")
                 return
 
-            #apercu dans l'app
+            #aperçu dans l'app
             cadre_apercu = cv2.cvtColor(cadre, cv2.COLOR_BGR2RGB)
             cadre_apercu = cv2.resize(cadre_apercu, (640, 480))
             image = Image.fromarray(cadre_apercu)
@@ -129,12 +129,12 @@ class Sliders(ctk.CTkFrame) :
 
 
             donnees = qr.decoderQrDepuisCadre(cadre, detecteur)
-            if donnees:#verifie si donnes est pas vide
+            if donnees:#vérifie si données est pas vide
                 try:
                     qr.analyserDonneesQr(donnees)#analyse
                 except ValueError as erreur:
                     etiquette_statut.configure(text=f"Code QR invalide : {erreur}")
-                else:# si pas d'erreur on applique les donnees
+                else:# si pas d'erreur on applique les données
                     camera.release()
                     try:
                         self.appliquer_donnees_qr(donnees)
@@ -147,10 +147,10 @@ class Sliders(ctk.CTkFrame) :
                     bouton_fermer.configure(text="Fermer")
                     return
 
-            fenetre.after(60, lire_image)#si pas de code qr on reessaye dans 60ms
+            fenetre.after(60, lire_image)#si pas de code qr on réessaie dans 60ms
 
         bouton_fermer.configure(command=fermer_scanner)#configure le bouton de fermeture
-        fenetre.protocol("WM_DELETE_WINDOW", fermer_scanner)#gestion de la fermeture de la fenetre
+        fenetre.protocol("WM_DELETE_WINDOW", fermer_scanner)#gestion de la fermeture de la fenêtre
         fenetre.after(0, lire_image)#lance la lecture
 
         
@@ -347,7 +347,7 @@ class Sliders(ctk.CTkFrame) :
         if not resultat4 :
             print("Erreur dans le setter 4")
     
-        """TEMPS DEBARQUEMENT"""
+        """TEMPS DÉBARQUEMENT"""
         self.curseur_debarque.configure(state="disabled" if selection == 5 else "normal")
         resultat5 = self.remonte_mecanique.definirParametreObserve("tempsDebarquement") if selection == 5 else True
         if selection == 5 and resultat5 :
@@ -375,7 +375,7 @@ class Sliders(ctk.CTkFrame) :
         self.appliquer_valeurs_curseurs()
         print("Bouton importer")
 
-    #importation de l'achalandage a partir du path
+    #importation de l'achalandage à partir du path
     def _quand_importerAchalandage(self) :
         chemin = filedialog.askopenfilename(defaultextension=".csv",
         filetypes=[("Fichiers CSV", "*.csv")])
@@ -394,7 +394,7 @@ class Sliders(ctk.CTkFrame) :
         if chemin:
             self.remonte_mecanique.exporterVersCSV(chemin)
 
-    #mettre les valeurs a 0
+    #mettre les valeurs à 0
     def reinitialiser_variable_radio(self) :
         self.variable_radio.set(0)
         self._actualiser_curseur()
@@ -421,7 +421,7 @@ class Sliders(ctk.CTkFrame) :
         self.curseur_vitesse.set(self.remonte_mecanique.obtenirVitesse())
         self.text_vitesse.configure(text=str(self.remonte_mecanique.obtenirVitesse()) + " m/s")
 
-    #appliquation des donnees a partir du tuple de la detection
+    #appliquation des données à partir du tuple de la détection
     def appliquer_donnees_qr(self, donnees: str) -> None:
         (
             longueur,
@@ -433,7 +433,7 @@ class Sliders(ctk.CTkFrame) :
         ) = qr.analyserDonneesQr(donnees)
 
         self.reinitialiser_variable_radio()
-        #appliquation des donnees sur les setters
+        #appliquation des données sur les setters
         valeurs_appliquees = (
             self.remonte_mecanique.definirLongueurDuTrajet(longueur),
             self.remonte_mecanique.definirNombreDeChaise(nombre_chaises),

@@ -36,7 +36,7 @@ class MainApp(ctk.CTk) :
         # Affichage du label du nombre de personnes par heure avec les paramètres courants.
         self.label_nb_personne = ctk.CTkLabel(self, bg_color="white", text="Nombre de personnes par heure : " + str(self.__remonte_mecanique.calculerNombreDePersonnesParHeure()), text_color="black")
         self.label_nb_personne.grid(row=1, column=1, columnspan=2, sticky="nsew", padx=10, pady=(0,12))
-        # Bouton de deselection
+        # Bouton de désélection
         self.bouton_deselection = ctk.CTkButton(self, text="Deselectionner", command=self._rafraichissement)
         self.bouton_deselection.grid(row=2, column=1, sticky="nsew", padx=12, pady=(3,12))
         # Bouton qui affiche le graph de l'achalandage
@@ -55,10 +55,10 @@ class MainApp(ctk.CTk) :
         # Appeler mettre à jour qui met à jour l'image/le graph
         self.mettre_a_jour()
         self.after(100, self._appliquer_qr_en_attente)
-    # interface avec le server web pour le transfert de code qr
+    # interface avec le serveur web pour le transfert de code qr
     def recevoir_qr(self, donnees: str) -> None:
         self._qr_en_attente.put(donnees)
-    # applique les donnees du code si dispo sinon on passe en reessai dans 100ms
+    # applique les données du code si dispo sinon on passe en réessai dans 100ms
     def _appliquer_qr_en_attente(self) -> None:
         donnees = None
         try:
@@ -69,7 +69,7 @@ class MainApp(ctk.CTk) :
 
         if donnees is not None:
             try:
-                self.panneau_commandes.appliquer_donnees_qr(donnees)#applique les donnees au sliders
+                self.panneau_commandes.appliquer_donnees_qr(donnees)#applique les données au sliders
             except ValueError as erreur:
                 messagebox.showerror("Code QR invalide", str(erreur))
 
@@ -81,7 +81,7 @@ class MainApp(ctk.CTk) :
         
         self.label_nb_personne.configure(text="Nombre de personnes par heure : " + str(self.__remonte_mecanique.calculerNombreDePersonnesParHeure()))
 
-    # Commande du bouton de rafraichissement qui recalcule et déselectionne
+    # Commande du bouton de rafraîchissement qui recalcule et désélectionne
     def _rafraichissement(self) :
         self.panneau_commandes.reinitialiser_variable_radio()
         self.graphique.afficher_parametres()
@@ -93,9 +93,9 @@ if __name__ == "__main__" :
     ctk.set_appearance_mode("system")
     ctk.set_default_color_theme("blue")
     application = MainApp()
-    serveur_web = ServeurWeb(application.recevoir_qr)#utilisation des ports par default
+    serveur_web = ServeurWeb(application.recevoir_qr)#utilisation des ports par défaut
     serveur_web.demarrer()
     try:
         application.mainloop()
     finally:
-        serveur_web.arreter()#ne pas oublier d'eteindre la page web
+        serveur_web.arreter()#ne pas oublier d'éteindre la page web
